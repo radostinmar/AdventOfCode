@@ -3,7 +3,6 @@ import util.readText
 import java.time.Year
 import kotlin.system.measureNanoTime
 import kotlin.time.Duration.Companion.nanoseconds
-import kotlin.time.DurationUnit
 
 abstract class Day(
     protected val isTest: Boolean = false,
@@ -25,11 +24,11 @@ abstract class Day(
         println("   Part 1")
         measureNanoTime {
             println("       Solution ${part1()}")
-        }.let { println("       Time ${it.nanoseconds.toString(unit = DurationUnit.SECONDS, decimals = 9)}") }
+        }.let { println("       Time ${it.nanoseconds}") }
 
         println("   Part 2")
         measureNanoTime {
             println("       Solution ${part2()}")
-        }.let { println("       Time ${it.nanoseconds.toString(unit = DurationUnit.SECONDS, decimals = 9)}") }
+        }.let { println("       Time ${it.nanoseconds}") }
     }
 }
