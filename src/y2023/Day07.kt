@@ -36,13 +36,13 @@ object Day07 : Day(year = 2023) {
     )
 
     private fun determineType(letters: MutableMap<Char, Int>): Type =
-        when {
-            letters.size == 1 -> Type.FiveOAK
-            letters.size == 2 && letters.any { it.value == 4 } -> Type.FourOAK
-            letters.size == 2 && letters.any { it.value == 3 } -> Type.FH
-            letters.size == 3 && letters.any { it.value == 3 } -> Type.ThreeOAK
-            letters.size == 3 && letters.any { it.value == 2 } -> Type.TP
-            letters.size == 4 -> Type.OP
+        when (letters.size) {
+            1 -> Type.FiveOAK
+            2 if letters.any { it.value == 4 } -> Type.FourOAK
+            2 if letters.any { it.value == 3 } -> Type.FH
+            3 if letters.any { it.value == 3 } -> Type.ThreeOAK
+            3 if letters.any { it.value == 2 } -> Type.TP
+            4 -> Type.OP
             else -> Type.HC
         }
 
@@ -98,7 +98,7 @@ object Day07 : Day(year = 2023) {
                 return comparedByType
             }
             val suitMap = if (withJokers) jokerSuitMap else normalSuitMap
-            this.cards.zip(other.cards).forEach { (tChar, oChar) ->
+            this.cards.zip(other.cards).forEach { [tChar, oChar] ->
                 val comparison = suitMap[tChar]!!.compareTo(suitMap[oChar]!!)
                 if (comparison != 0) {
                     return comparison

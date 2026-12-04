@@ -88,7 +88,7 @@ object Day16 : Day(year = 2023) {
     override fun part1(): Any {
         val tested = mutableSetOf<Beam>()
         visit(Beam(0, 0, Direction.EAST), tested)
-        return tested.map { it.x to it.y }.toSet().size
+        return tested.map { (x, y) -> x to y }.toSet().size
     }
 
     override fun part2(): Any {
@@ -104,10 +104,15 @@ object Day16 : Day(year = 2023) {
         val startingRight = lines.indices.map {
             Beam(it, lines.first().lastIndex, Direction.WEST)
         }
-        return (startingLeft + startingRight + startingTop + startingBottom).maxOf {
+        return buildList {
+            addAll(startingLeft)
+            addAll(startingRight)
+            addAll(startingTop)
+            addAll(startingBottom)
+        }.maxOf {
             val tested = mutableSetOf<Beam>()
             visit(it, tested)
-            tested.map { beam -> beam.x to beam.y }.toSet().size
+            tested.map { (x, y) -> x to y }.toSet().size
         }
     }
 }

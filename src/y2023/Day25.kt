@@ -34,7 +34,11 @@ object Day25 : Day(year = 2023) {
             }
         }
         Path("src/y2023/day25.dot").writeLines(
-            listOf("digraph G {") + output + listOf("layout=neato", "}")
+            buildList {
+                addAll(listOf("digraph G {"))
+                addAll(output)
+                addAll(listOf("layout=neato", "}"))
+            }
         )
         return 0
     }

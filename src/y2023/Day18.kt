@@ -15,12 +15,12 @@ object Day18 : Day(year = 2023) {
 
     private fun solve(parse: (String) -> Pair<Direction, Int>): Long =
         lines.runningFold(0 pTo 0 to 0) { last, line ->
-            val (direction, meters) = parse(line)
+            val [direction, meters] = parse(line)
             last.first + direction.change * meters to meters
         }.let(::calculateArea)
 
     override fun part1(): Long = solve { line ->
-        val (directionString, metersString) = line.split(" ")
+        val [directionString, metersString] = line.split(" ")
         when (directionString) {
             "R" -> Direction.EAST
             "L" -> Direction.WEST

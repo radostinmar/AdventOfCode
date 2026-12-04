@@ -8,8 +8,8 @@ object Day22 : Day(year = 2023) {
 
     private fun getInitialBricks(): List<Brick> =
         lines.map { line ->
-            val (start, end) = line.split('~').map {
-                val (x, y, z) = it.split(',').toInts()
+            val [start, end] = line.split('~').map {
+                val [x, y, z] = it.split(',').toInts()
                 Point3D(x, y, z)
             }
             Brick(start, end)
@@ -61,11 +61,11 @@ object Day22 : Day(year = 2023) {
         val supports = mutableMapOf<Brick, MutableList<Brick>>()
         val placed = mutableListOf<Brick>()
         bricks.forEach { brick ->
-            brick.fall(placed).also {
-                placed.add(it.first)
-                supports[it.first] = mutableListOf()
-                if (it.second.size == 1) {
-                    supports.getValue(it.second.first()).add(it.first)
+            brick.fall(placed).also { (val first, val second) ->
+                placed.add(first)
+                supports[first] = mutableListOf()
+                if (second.size == 1) {
+                    supports.getValue(second.first()).add(first)
                 }
             }
         }

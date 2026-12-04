@@ -24,9 +24,9 @@ object Day14 : Day(year = 2023) {
 
     private fun List<List<Char>>.calculateWeight(): Int =
         this.sumOf {
-            it.withIndex().sumOf { value ->
-                if (value.value == 'O') {
-                    it.size - value.index
+            it.withIndex().sumOf { (index, value) ->
+                if (value == 'O') {
+                    it.size - index
                 } else {
                     0
                 }

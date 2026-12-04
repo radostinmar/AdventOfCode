@@ -1,0 +1,9 @@
+[versions]
+kotlin = "2.5.0"
+z3-turnkey = "5.3.3"
+
+[libraries]
+z3-turnkey = { module = "tools.aqua:z3-turnkey", version.ref = "z3-turnkey" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

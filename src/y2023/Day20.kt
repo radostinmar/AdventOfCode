@@ -96,9 +96,9 @@ object Day20 : Day(year = 2023) {
         repeat(1000) {
             signalQueue.add(Signal(Pulse.LOW, "button", "broadcaster"))
             while (signalQueue.isNotEmpty()) {
-                val current = signalQueue.poll()
-                if (current.pulse == Pulse.LOW) lowCount++ else highCount++
-                nameMap[current.to]?.receive(current.pulse, current.from)
+                val (pulse, from, to) = signalQueue.poll()
+                if (pulse == Pulse.LOW) lowCount++ else highCount++
+                nameMap[to]?.receive(pulse, from)
             }
         }
         return lowCount * highCount
@@ -114,9 +114,9 @@ object Day20 : Day(year = 2023) {
             signalQueue.add(Signal(Pulse.LOW, "button", "broadcaster"))
             buttonPresses++
             while (signalQueue.isNotEmpty()) {
-                val current = signalQueue.poll()
-                nameMap[current.to]?.receive(current.pulse, current.from)
-                if (current.to == input.name) {
+                val (pulse, from, to) = signalQueue.poll()
+                nameMap[to]?.receive(pulse, from)
+                if (to == input.name) {
                     val highKey = input.remembered.entries.find { it.value == Pulse.HIGH }?.key
                     if (highKey != null && buttonPressesToHigh[highKey] == null) {
                         buttonPressesToHigh[highKey] = buttonPresses

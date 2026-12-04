@@ -15,7 +15,11 @@ object Day23 : Day(year = 2023) {
     private fun solve(withSlopes: Boolean): Int {
         val start = 0 pTo lines.first().indexOfFirst { it == '.' }
         val end = lines.lastIndex pTo lines.last().indexOfFirst { it == '.' }
-        val intersections = (findIntersections(withSlopes) + start + end).toSet()
+        val intersections = buildList {
+            addAll(this@Day23.findIntersections(withSlopes))
+            add(start)
+            add(end)
+        }.toSet()
         val graph = intersections.associateWith { findClosestIntersections(it, intersections, withSlopes) }
         return findMax(start, end, emptySet(), graph)
     }

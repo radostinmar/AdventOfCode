@@ -24,8 +24,8 @@ object Day13 : Day(year = 2023) {
     override fun part1(): Number = solve { list1, list2 -> list1 == list2 }
 
     override fun part2(): Number = solve { list1, list2 ->
-        list1.zip(list2).sumOf { (string1, string2) ->
-            string1.zip(string2).count { (c1, c2) -> c1 != c2 }
+        list1.zip(list2).sumOf { [string1, string2] ->
+            string1.zip(string2).count { [c1, c2] -> c1 != c2 }
         } == 1
     }
 }

@@ -15,7 +15,7 @@ object Day15 : Day(year = 2023) {
         lines.first().split(',').fold(MutableList(256) { (mapOf<String, Int>()) }) { acc, entry ->
             when {
                 '=' in entry -> {
-                    val (label, focalLength) = entry.split('=')
+                    val [label, focalLength] = entry.split('=')
                     acc[hash(label)] += mapOf(label to focalLength.toInt())
                 }
 
@@ -25,8 +25,8 @@ object Day15 : Day(year = 2023) {
                 }
             }
             acc
-        }.withIndex().sumOf { (boxNumber, box) ->
-            box.toList().withIndex().sumOf { (index, entry) ->
+        }.withIndex().sumOf { [boxNumber, box] ->
+            box.toList().withIndex().sumOf { [index, entry] ->
                 (boxNumber + 1) * (index + 1) * entry.second
             }
         }

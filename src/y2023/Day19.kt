@@ -14,51 +14,51 @@ object Day19 : Day(year = 2023) {
     private data class WorkFlow(val name: String, val checks: List<Check>) {
         fun evaluate(rangePart: RangePart): List<Pair<RangePart, String>> {
             val newParts = mutableListOf<Pair<RangePart, String>>()
-            checks.forEach {
-                when (it.comparison) {
+            checks.forEach { (field, comparison, value, target) ->
+                when (comparison) {
                     '>' -> {
-                        val range = rangePart.ratings.getValue(it.field)
+                        val range = rangePart.ratings.getValue(field)
                         when {
-                            it.value in range -> {
-                                rangePart.ratings[it.field] = range.first..it.value
+                            value in range -> {
+                                rangePart.ratings[field] = range.first..value
 
                                 val newRatings = rangePart.ratings.toMutableMap()
-                                newRatings[it.field] = (it.value + 1)..range.last
-                                newParts.add(RangePart(newRatings) to it.target)
+                                newRatings[field] = (value + 1)..range.last
+                                newParts.add(RangePart(newRatings) to target)
                             }
 
-                            it.value < range.first -> {
-                                rangePart.ratings[it.field] = IntRange.EMPTY
+                            value < range.first -> {
+                                rangePart.ratings[field] = IntRange.EMPTY
 
                                 val newRatings = rangePart.ratings.toMutableMap()
-                                newParts.add(RangePart(newRatings) to it.target)
+                                newParts.add(RangePart(newRatings) to target)
                             }
                         }
                     }
 
                     '<' -> {
-                        val range = rangePart.ratings.getValue(it.field)
+                        val range = rangePart.ratings.getValue(field)
                         when {
-                            it.value in range -> {
-                                rangePart.ratings[it.field] = it.value..range.last
+                            value in range -> {
+                                rangePart.ratings[field] = value..range.last
 
                                 val newRatings = rangePart.ratings.toMutableMap()
-                                newRatings[it.field] = range.first..<it.value
-                                newParts.add(RangePart(newRatings) to it.target)
+                                newRatings[field] = range.first..<value
+                                newParts.add(RangePart(newRatings) to target)
                             }
 
-                            it.value > range.last -> {
-                                rangePart.ratings[it.field] = IntRange.EMPTY
+                            value > range.last -> {
+                                rangePart.ratings[field] = IntRange.EMPTY
 
                                 val newRatings = rangePart.ratings.toMutableMap()
-                                newParts.add(RangePart(newRatings) to it.target)
+                                newParts.add(RangePart(newRatings) to target)
                             }
                         }
                     }
 
                     else -> {
                         val newRatings = rangePart.ratings.toMutableMap()
-                        newParts.add(RangePart(newRatings) to it.target)
+                        newParts.add(RangePart(newRatings) to target)
                     }
                 }
             }
@@ -66,11 +66,11 @@ object Day19 : Day(year = 2023) {
         }
 
         fun evaluate(part: Part): String =
-            checks.firstNotNullOf {
-                when (it.comparison) {
-                    '>' -> if (part.ratings.getValue(it.field) > it.value) it.target else null
-                    '<' -> if (part.ratings.getValue(it.field) < it.value) it.target else null
-                    else -> it.target
+            checks.firstNotNullOf { (field, comparison, value, target) ->
+                when (comparison) {
+                    '>' -> if (part.ratings.getValue(field) > value) target else null
+                    '<' -> if (part.ratings.getValue(field) < value) target else null
+                    else -> target
                 }
             }
     }
@@ -87,8 +87,8 @@ object Day19 : Day(year = 2023) {
         when (target) {
             "A" -> rangePart.ratings.values.map { it.last - it.first + 1L }.product()
             "R" -> 0L
-            else -> workFlows.first { it.name == target }.evaluate(rangePart).sumOf {
-                evaluateParts(it.first, it.second, workFlows)
+            else -> workFlows.first { it.name == target }.evaluate(rangePart).sumOf { (first, second) ->
+                evaluateParts(first, second, workFlows)
             }
         }
 
@@ -122,7 +122,7 @@ object Day19 : Day(year = 2023) {
         }
 
     override fun part1(): Any {
-        val (workFlowsString, partsString) = text.split("\\R{2}".toRegex())
+        val [workFlowsString, partsString] = text.split("\\R{2}".toRegex())
         return partsString.split("\\R".toRegex()).map { partString ->
             Part(
                 partString.substring(1, partString.lastIndex)

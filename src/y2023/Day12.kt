@@ -39,7 +39,7 @@ object Day12 : Day(year = 2023) {
         List(copies) { input }.joinToString(separator)
 
     private fun solve(copies: Int): Long = lines.sumOf { record ->
-        val (symbols, numbers) = record.split(" ")
+        val [symbols, numbers] = record.split(" ")
         findCombinations(
             unfold(symbols, copies, "?"),
             unfold(numbers, copies, ",").split(',').toInts()

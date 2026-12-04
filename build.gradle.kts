@@ -1,13 +1,15 @@
 plugins {
-    kotlin("jvm") version "2.2.21"
+    alias(libs.plugins.kotlin.jvm)
+    application
+}
+
+application {
+    mainClass.set("MainKt")
 }
 
 kotlin {
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
-    }
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
     }
 }
 
@@ -17,12 +19,6 @@ sourceSets {
     }
 }
 
-tasks {
-    wrapper {
-        gradleVersion = "9.2.1"
-    }
-}
-
 dependencies {
-    implementation("tools.aqua:z3-turnkey:4.14.1")
+    implementation(libs.z3.turnkey)
 }

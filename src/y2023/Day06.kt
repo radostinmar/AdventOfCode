@@ -9,14 +9,14 @@ import kotlin.math.floor
 object Day06 : Day(year = 2023) {
 
     private fun findPossible(time: Long, distance: Long): Long {
-        val (x1, x2) = quadratic(1.0, -time.toDouble(), distance.toDouble())
+        val [x1, x2] = quadratic(1.0, -time.toDouble(), distance.toDouble())
         return floor(x1 - 0.00000001).toLong() - ceil(x2 + 0.00000001).toLong() + 1
     }
 
     override fun part1(): Number {
         val times = "\\d+".toRegex().findAll(lines[0]).map { it.value.toLong() }.toList()
         val records = "\\d+".toRegex().findAll(lines[1]).map { it.value.toLong() }.toList()
-        return times.zip(records).productOf { (time, record) ->
+        return times.zip(records).productOf { [time, record] ->
             findPossible(time, record)
         }
     }

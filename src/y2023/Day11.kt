@@ -35,9 +35,9 @@ object Day11 : Day(year = 2023) {
                 if (c == '#') row pTo col else null
             }
         }
-        return galaxies.withIndex().sumOf { galaxy ->
-            galaxies.subList(galaxy.index + 1, galaxies.size).sumOf { nextGalaxy ->
-                distance(galaxy.value, nextGalaxy, emptyRows, emptyCols, expansion)
+        return galaxies.withIndex().sumOf { (index, value) ->
+            galaxies.subList(index + 1, galaxies.size).sumOf { nextGalaxy ->
+                distance(value, nextGalaxy, emptyRows, emptyCols, expansion)
             }
         }
     }

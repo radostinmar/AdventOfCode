@@ -52,9 +52,9 @@ object Day10 : Day(year = 2023) {
     }
 
     private fun getLoop(): Set<PipeNode> {
-        val start = lines.withIndex().firstNotNullOf { row ->
-            row.value.withIndex().find { col -> col.value == 'S' }
-                ?.let { PipeNode(row.index pTo it.index) }
+        val start = lines.withIndex().firstNotNullOf { (index, value) ->
+            value.withIndex().find { col -> col.value == 'S' }
+                ?.let { PipeNode(index pTo it.index) }
         }
         val loopSequence = generateSequence(start, PipeNode::getNext)
         return loopSequence.toSet()
@@ -63,10 +63,10 @@ object Day10 : Day(year = 2023) {
     override fun part1(): Number = getLoop().size / 2
 
     override fun part2(): Number = getLoop().let { loop ->
-        lines.withIndex().sumOf { row ->
+        lines.withIndex().sumOf { (index, value) ->
             var inside = false
-            row.value.withIndex().count { col ->
-                val pipeNode = PipeNode(row.index pTo col.index)
+            value.withIndex().count { col ->
+                val pipeNode = PipeNode(index pTo col.index)
                 val inLoop = pipeNode in loop
                 val shouldChange = inLoop && pipeNode.hasTopDirection
                 if (shouldChange) inside = !inside

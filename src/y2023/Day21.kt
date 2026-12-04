@@ -30,7 +30,7 @@ object Day21 : Day(year = 2023) {
 
     private fun findPossibleCount(steps: Int, saveAt: List<Int> = listOf(steps)): List<Int> {
         val saved = mutableListOf<Int>()
-        val start = lines.withIndex().firstNotNullOf { (row, line) ->
+        val start = lines.withIndex().firstNotNullOf { [row, line] ->
             line.indexOf('S').takeUnless { it == -1 }?.let {
                 row pTo it
             }

@@ -3,11 +3,7 @@ package y2023
 import Day
 import com.microsoft.z3.Context
 import com.microsoft.z3.Status
-import util.eq
-import util.get
-import util.plus
-import util.real
-import util.times
+import util.*
 import java.math.BigDecimal
 
 object Day24 : Day(year = 2023) {
@@ -67,20 +63,20 @@ object Day24 : Day(year = 2023) {
             BigDecimal(200000000000000)..BigDecimal(400000000000000)
         }
         val hailStones = parse()
-        return hailStones.withIndex().sumOf { (index, hailStoneA) ->
-            hailStones.subList(index + 1, hailStones.size).count { hailStoneB ->
+        return hailStones.withIndex().sumOf { [index, hailStoneA] ->
+            hailStones.subList(index + 1, hailStones.size).count { (position, velocity) ->
                 val secondPositionA = hailStoneA.position + hailStoneA.velocity
-                val secondPositionB = hailStoneB.position + hailStoneB.velocity
+                val secondPositionB = position + velocity
                 findIntersection(
                     hailStoneA.position.to2D(),
                     secondPositionA.to2D(),
-                    hailStoneB.position.to2D(),
+                    position.to2D(),
                     secondPositionB.to2D(),
-                )?.let {
-                    (it.x - hailStoneA.position.x).compareTo(BigDecimal.ZERO) == hailStoneA.velocity.x.compareTo(BigDecimal.ZERO)
-                            && (it.x - hailStoneB.position.x).compareTo(BigDecimal.ZERO) == hailStoneB.velocity.x.compareTo(BigDecimal.ZERO)
-                            && it.x in intersectionRange
-                            && it.y in intersectionRange
+                )?.let { (val x, val y) ->
+                    (x - hailStoneA.position.x).compareTo(BigDecimal.ZERO) == hailStoneA.velocity.x.compareTo(BigDecimal.ZERO)
+                            && (x - position.x).compareTo(BigDecimal.ZERO) == velocity.x.compareTo(BigDecimal.ZERO)
+                            && x in intersectionRange
+                            && y in intersectionRange
                 } ?: false
             }
         }
@@ -98,12 +94,12 @@ object Day24 : Day(year = 2023) {
         val vy = mkRealConst("vy")
         val vz = mkRealConst("vz")
 
-        hailStones.take(3).forEachIndexed { i, hailStone ->
+        hailStones.take(3).forEachIndexed { i, (position, velocity) ->
             val t = mkRealConst("t$i")
 
-            solver.add(x + vx * t eq hailStone.position.x.real + hailStone.velocity.x.real * t)
-            solver.add(y + vy * t eq hailStone.position.y.real + hailStone.velocity.y.real * t)
-            solver.add(z + vz * t eq hailStone.position.z.real + hailStone.velocity.z.real * t)
+            solver.add(x + vx * t eq position.x.real + velocity.x.real * t)
+            solver.add(y + vy * t eq position.y.real + velocity.y.real * t)
+            solver.add(z + vz * t eq position.z.real + velocity.z.real * t)
         }
         val ans = mkRealConst("ans")
         solver.add(ans eq x + y + z)

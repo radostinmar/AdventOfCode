@@ -17,8 +17,8 @@ object Day03 : Day(year = 2023) {
 
         return lines.flatMapIndexed { index: Int, s: String ->
             Regex("[0-9]+").findAll(s).map { index to it }
-        }.sumOf { (numRow, matchResult) ->
-            val hasAdjacent = symbols.any { (sRow, sCol) ->
+        }.sumOf { [numRow, matchResult] ->
+            val hasAdjacent = symbols.any { [sRow, sCol] ->
                 areAdjacent(sRow, sCol, numRow, matchResult.range)
             }
             if (hasAdjacent) matchResult.value.toInt() else 0
@@ -32,8 +32,8 @@ object Day03 : Day(year = 2023) {
 
         return lines.flatMapIndexed { index: Int, s: String ->
             Regex("\\*").findAll(s).map { index to it.range.first }
-        }.sumOf { (sRow, sCol) ->
-            val adjacent = numbers.filter { (numRow, matchResult) ->
+        }.sumOf { [sRow, sCol] ->
+            val adjacent = numbers.filter { [numRow, matchResult] ->
                 areAdjacent(sRow, sCol, numRow, matchResult.range)
             }
             if (adjacent.size == 2) {
