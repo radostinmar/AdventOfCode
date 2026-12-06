@@ -25,7 +25,7 @@ fun bfs(start: Point, goal: Point, edges: Set<Edge>): SearchResult {
             val path = getPath(current, previous)
             return SearchResult(path.size - 1, path)
         }
-        edges.filter { it.start == current && it.end !in visited }.forEach { edge ->
+        edges.filter { (start, end) -> start == current && end !in visited }.forEach { edge ->
             previous[edge.end] = current
             queue.add(edge.end)
         }
@@ -39,19 +39,19 @@ fun dijkstra(start: Point, goal: Point, edges: Set<Edge>): SearchResult {
     val queue = PriorityQueue(compareBy(PointWithCost::cost))
     queue.add(PointWithCost(start, 0))
     while (queue.isNotEmpty()) {
-        val current = queue.poll()
-        if (current.point in visited) continue
-        visited.add(current.point)
-        if (current.point == goal) {
-            return SearchResult(current.cost, getPath(goal, previous))
+        (val point, val cost) = queue.poll()
+        if (point in visited) continue
+        visited.add(point)
+        if (point == goal) {
+            return SearchResult(cost, getPath(goal, previous))
         }
-        edges.filter { it.start == current.point && it.end !in visited }.forEach { edge ->
-            val currentCost = queue.find { it.point == edge.end }?.cost
-            val alternative = current.cost + edge.distance
+        edges.filter { (start, end) -> start == point && end !in visited }.forEach { (val end, val distance) ->
+            val currentCost = queue.find { it.point == end }?.cost
+            val alternative = cost + distance
             if (currentCost == null || currentCost > alternative) {
-                previous[edge.end] = current.point
-                queue.removeIf { it.point == edge.end }
-                queue.add(PointWithCost(edge.end, alternative))
+                previous[end] = point
+                queue.removeIf { it.point == end }
+                queue.add(PointWithCost(end, alternative))
             }
         }
     }
@@ -71,14 +71,14 @@ fun aStar(start: Point, goal: Point, edges: Set<Edge>): SearchResult {
         if (current == goal) {
             return SearchResult(distance.getValue(goal), getPath(goal, previous))
         }
-        edges.filter { it.start == current }.forEach { edge ->
-            val alternative = distance.getValue(current) + edge.distance
-            if (alternative < distance.getValue(edge.end)) {
-                previous[edge.end] = current
-                distance[edge.end] = alternative
-                guess[edge.end] = alternative + manhattan(edge.end, goal)
-                if (edge.end !in nodes) {
-                    nodes.add(edge.end)
+        edges.filter { it.start == current }.forEach { (val end, val edgeDistance = distance) ->
+            val alternative = distance.getValue(current) + edgeDistance
+            if (alternative < distance.getValue(end)) {
+                previous[end] = current
+                distance[end] = alternative
+                guess[end] = alternative + manhattan(end, goal)
+                if (end !in nodes) {
+                    nodes.add(end)
                 }
             }
         }
